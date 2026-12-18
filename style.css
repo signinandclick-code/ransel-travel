@@ -202,3 +202,22 @@ textarea{width:100%;min-height:130px;font:inherit}
 @media(max-width:380px){.scene header{font-size:12px}.scene .brand{font-size:21px}.scene .brand svg{width:26px}#open{font-size:14px;padding:13px}.price b{font-size:17px}.decision{gap:9px}}
 @media print{.scene header,.wave,.vista,button,.personalize,#open,#clock,#request{display:none!important}.scene{min-height:0}.bloom,.spread,.cost{display:block;width:100%;text-align:left;padding:10px}.journal{display:none}.cost{color:var(--ink);background:white}.hello h1{font-size:42px!important}.gallery img{height:160px}.gallery{margin:10px 0}.spread details,aside,.cost{break-inside:avoid}.decision,.when,.route{justify-content:start}.decision{margin-top:4px}}
 .hello h1{letter-spacing:-.032em}.brand{letter-spacing:-.035em}h2{letter-spacing:-.025em}
+.decision #open{position:relative;display:inline-flex;align-items:center;gap:7px;background:none;border-radius:0;font:italic 400 clamp(23px,2.4vw,40px)/1.15 Play,Georgia,serif;letter-spacing:-.045em;padding:7px 0 11px;isolation:isolate;transform:rotate(-3deg)}
+#open:before{content:'';position:absolute;inset:47% -3% 12% 12%;background:var(--sun);border-radius:68% 32% 65% 35%;z-index:-1;transition:transform .28s}
+#open:hover:before{transform:scaleY(1.7)}
+#open svg{width:1.04em;transition:transform .3s}
+#open:hover svg{transform:translate(5px,-6px) rotate(12deg)}
+.days{min-width:0}.note{font-size:14px;color:#60486a}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+.tabs button{padding:0 15px;border-radius:50px;background:#eee6fa;font-size:14px}
+.tabs button[aria-pressed=true]{color:white;background:var(--ink)}
+.day{padding-top:6px}.day h3{font:400 28px/1.2 Bloom;letter-spacing:-.03em}
+.date{font-weight:bold;color:#70428b;margin-bottom:6px}
+.day ol{padding:0;margin:24px 0 4px;list-style:none}
+.day li{position:relative;border-left:2px solid var(--lilac);padding:0 0 20px 22px;margin-left:7px}
+.day li:last-child{border-color:transparent}
+.day li:before{content:'';position:absolute;top:5px;left:-8px;width:10px;height:10px;border:2px solid var(--ink);border-radius:50%;background:var(--sun)}
+.day b{display:block;color:#653785;font-size:14px}
+.stay{padding:15px 20px;background:#f0e8ff;border-radius:20px}.stay a{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:781px){.spread aside{position:sticky;top:26px}}
+@media(max-width:780px){.decision #open{font-size:clamp(18px,5vw,25px)}.decision{gap:4vw}.tabs button{padding:0 11px}.tabs{gap:5px}.day h3{font-size:24px}}
+@media print{.tabs,.note,#open,.scene .decision #open{display:none!important}.days .day[hidden],.days .day{display:block!important;break-inside:avoid;margin:20px 0}.day li{padding-bottom:6px}.spread aside{position:static}.day{font-size:13px}}
