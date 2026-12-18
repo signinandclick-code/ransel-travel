@@ -21,6 +21,7 @@ const formatDate = date => date.toLocaleDateString('id-ID',{day:'numeric',month:
 const themes=[["blue · yung kai", "musik/blue-bajo.mp3"], ["Sparkle · RADWIMPS", "musik/sparkle-japan.mp3"], ["Ombak Railay", "musik/02.mp3"], ["Kabut Ha Long", "musik/03.mp3"], ["Until I Found You · Stephen Sanchez", "musik/until-i-found-you-bali.mp3"], ["Fajar Bromo", "musik/05.mp3"], ["Batu dan Cahaya", "musik/06.mp3"], ["Angin Merese", "musik/07.mp3"], ["Neon Hongdae", "musik/08.mp3"], ["Feri Bosporus", "musik/09.mp3"]]
 let timer,music,manualPause=false,detachMusic
 function stopEffects(){
+ clearAtlas?.()
  clearInterval(timer)
  detachMusic?.()
  music?.pause()
@@ -171,6 +172,7 @@ function renderInvitation(t){
   countdown()
   timer=setInterval(countdown,30000)
   startTheme(t)
+  mountAtlas(t,plan,lodging,photos,start,end)
   select('.personalize').onclick=()=>personalize(t,guest)
   const tabs=[...invite.querySelectorAll('[data-day]')]
   const panels=[...invite.querySelectorAll('.day')]
@@ -189,7 +191,7 @@ function renderInvitation(t){
     origin=null
   }
   select('#open').onclick=()=>{
-    select('.days').scrollIntoView()
+    select('.journal').scrollIntoView()
   }
   let position=photos.length>1?1:0
   if(select('#photo')) select('#photo').onclick=()=>{

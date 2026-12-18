@@ -1,0 +1,153 @@
+// Atmosphere, travel notes and local packing checklist, in catalog order.
+const atlas = [
+ ['Gelembung laut','#b6eced','bubble','Kapal dari Marina','Bawa bekal saat berangkat pagi ke Padar. Simpan baju ganti di dalam tas kedap air.','Ikan kuah asam di Marina, lalu pilih ikan bakar di Kampung Ujung.','Tas kedap air|Sepatu trekking|Baju renang','Tukar foto bawah laut dan tebak nama ikan saat makan malam.'],
+ ['Salju Fuji','#c6ddff','snow','Kereta kota & mobil privat','Simpan alamat hotel di Ueno. Untuk hari Fuji, siapkan satu tas kecil agar koper bisa tinggal di hotel.','Udon di Ueno dan set nasi ikan panggang dekat stasiun.','Jaket berlapis|Kartu transportasi|Pengisi daya portabel','Bikin album keluarga dari tiga sudut berbeda di Shibuya.'],
+ ['Percik laguna','#aee8ce','splash','Perahu ekor panjang','Semua perjalanan laut berangkat dari area Ao Nang. Siapkan sandal yang boleh basah saat naik perahu.','Cari pad thai dan mangga ketan di sekitar pantai Ao Nang.','Sandal air|Kantong ponsel kedap air|Handuk kecil','Susun tantangan foto tiga warna di pantai Railay.'],
+ ['Kabut teluk','#c8e0de','mist','Mobil & kapal inap','Pisahkan pakaian untuk satu malam di kapal dari barang untuk hari terakhir di Hanoi.','Cari pho di Old Quarter dan coba kopi telur saat jeda sore.','Tas kecil untuk kapal|Jaket angin|Baju ganti kayak','Pilih siluet pulau paling unik dari dek kapal, lalu ceritakan bentuknya.'],
+ ['Bunga kamboja','#ffddb1','flower','Mobil lokal & jalan kaki','Pilih sepatu yang nyaman untuk pematang dan simpan ruang di tas untuk hasil lokakarya Desa Mas.','Cicipi nasi campur di Jalan Hanoman dan racik bumbu di kelas memasak.','Tas kain|Alas kaki bergrip|Jas hujan tipis','Tebak rempah lewat aromanya sebelum mulai memasak.'],
+ ['Bara fajar','#ffd1ae','ember','Mobil ke desa & jip','Siapkan pakaian hangat sejak malam pertama agar tinggal naik jip sebelum fajar.','Hangatkan badan dengan teh panas dan bakso di warung Cemoro Lawang.','Sarung tangan|Kupluk|Masker debu','Pilih satu foto dari tiap fase fajar untuk kolase grup.'],
+ ['Kunang-kunang','#e6e9a1','firefly','Mobil & jalan desa','Bawa pembungkus untuk hasil gerabah. Tanyakan ke perajin kapan karyamu siap dibawa.','Cari kupat tahu di sekitar Borobudur dan camilan pasar di desa.','Pembungkus gerabah|Senter kecil|Topi','Tukar cerita di balik bentuk gerabah masing-masing.'],
+ ['Buih ombak','#ade7fc','foam','Mobil pesisir & papan selancar','Pisahkan pakaian basah setelah kelas di Selong Belanak sebelum kembali ke Kuta.','Cari ayam taliwang dan plecing kangkung di Kuta Mandalika.','Baju selancar|Tas pakaian basah|Kain pantai','Rekam momen pertama tiap teman berdiri di atas papan.'],
+ ['Daun musim gugur','#ffbdab','leaf','Metro & jalan kaki','Catat nomor pintu keluar stasiun saat berkumpul dan sisihkan tempat untuk bekal piknik di Han.','Coba bindaetteok di Gwangjang Market dan singgah di kedai teh Insadong.','Alas piknik|Kartu transportasi|Kardigan','Bikin voting jajanan favorit sebelum piknik bersama.'],
+ ['Bintang Bosporus','#d9c7ff','star','Trem & feri','Siapkan tas ringan untuk perjalanan ke Kadıköy dan bawa syal saat mengunjungi tempat ibadah.','Berburu simit di Sultanahmet dan mencicipi meze di Kadıköy.','Syal|Sepatu jalan|Tas lipat belanja','Pilih satu aroma di pasar rempah dan ajak teman menebaknya.']
+]
+let clearAtlas
+function mountAtlas(t,plan,lodging,photos,start,end){
+ const [title,color,kind,ride,note,food,items,game]=atlas[t.id]
+ invite.style.setProperty('--tint',color)
+ const overseas=t.country!=='Indonesia'
+ const list=[overseas?'Paspor dan dokumen masuk':'Identitas diri','Tiket dan rute ke titik kumpul','Obat pribadi dan kontak darurat',...items.split('|')]
+ const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' '+t.country)
+ const key='ransel-list-'+t.slug+'-'+t.date
+ const link=(q,s)=>`<a href="${map(q)}" target="_blank" rel="noopener">${s} ↗</a>`
+ const jump=(cls,label)=>`<button data-go="${cls}">${label}</button>`
+ const faq=[
+ ['Boleh datang sendiri?', 'Boleh. Kita bertemu di '+t.meet+'. Konfirmasi teman sekamar atau minta estimasi kamar sendiri sebelum menyetujui penawaran.'],
+ ['Kapan harus tiba?', 'Jam kumpul belum ditetapkan. Tunggu jadwal tertulis sebelum membeli tiket. '+plan.at(-1).at(-1)],
+ ['Bagaimana kalau cuaca berubah?', 'Pendamping akan mengecek kondisi setempat. Tanyakan kegiatan pengganti dan selisih biaya jika agenda berubah.'],
+ ['Ada alergi atau kebutuhan khusus?', 'Tuliskan kebutuhan makan, akses kursi roda, atau jeda ibadah di draf pertanyaan. Minta konfirmasi fasilitas dari penyelenggara.'],
+ ['Bisa ganti tanggal atau batal?', 'Belum ada ketentuan final untuk paket contoh ini. Minta batas waktu perubahan, biaya pembatalan, dan ketentuan pengembalian dana secara tertulis.']]
+ select('.journal').insertAdjacentHTML('beforeend',`
+ <p>${t.story}</p>
+ <div class="quick">${jump('days','Agenda')}${jump('guide','Panduan')}${jump('packing','Checklist')}${jump('cost','Harga')}<button id="calendar">＋ Kalender</button></div>
+ <div class="tourline">${routes[t.id].map((r,i)=>`<div><small>STOP 0${i+1}</small>${link(r+' '+(t.id===2?'Krabi':t.id===8?'Seoul':t.id===9?'Istanbul':''),r)}</div>`).join('')}</div>`)
+ select('.spread aside').insertAdjacentHTML('beforeend',`<div class="pinlinks">${link(t.meet+' '+t.city,'Peta titik kumpul')}<button id="zoom">Perbesar foto ⤢</button></div>`)
+ select('.cost').insertAdjacentHTML('beforebegin',`
+ <section class="guide"><small>CATATAN RANSEL　/　${t.city.toUpperCase()}</small><h2>Kenali perjalananmu</h2>
+ <div class="notes">${[['01　Mobilitas',ride,note],['02　Tempat bermalam',lodging,t.id===3?'Malam 1, 2 dan 4 di hotel Hanoi. Malam 3 di kabin kapal Ha Long.':(plan.length-1)+' malam di area ini. Usulan kamar berdua, hotel final menyusul.'],['03　Rekomendasi kuliner','Rasa lokal',food],['04　Main bareng','Tantangan grup',game]].map(([a,b,c])=>`<div><small>${a}</small><h3>${b}</h3><p>${c}</p></div>`).join('')}</div></section>
+ <div class="readiness"><section class="packing"><small>PERSIAPAN　/　<span id="packed"></span></small><h2>Sudah siap?</h2>
+ <progress max="${list.length}" value="0"></progress>
+ ${list.map((x,i)=>`<label><input type="checkbox" value="${i}">${x}</label>`).join('')}
+ <small id="storage">Tersimpan di browser ini.</small></section>
+ <section class="answers"><small>SEBELUM BERANGKAT</small><h2>Tanya Ransel</h2>
+ ${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+ <h3>Cara ikut trip</h3><ol><li>Hitung estimasi sesuai jumlah peserta.</li><li>Siapkan draf dan pilih kontak tujuan di WhatsApp.</li><li>Minta jadwal, ketersediaan, dan penawaran resmi. Demo ini belum menerima pembayaran.</li></ol></section></div>`)
+ invite.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select('.'+b.dataset.go).scrollIntoView())
+ const boxes=[...invite.querySelectorAll('.packing input')]
+ try{const packed=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach(b=>b.checked=packed.includes(b.value))}catch{}
+ function update(){
+ const picked=boxes.filter(b=>b.checked).map(b=>b.value)
+ select('#packed').textContent=picked.length+' dari '+boxes.length
+ select('.packing progress').value=picked.length
+ try{localStorage.setItem(key,JSON.stringify(picked))}catch{select('#storage').textContent='Hanya untuk sesi ini.'}
+ }
+ select('.packing').onchange=update;update()
+ select('.packing').insertAdjacentHTML('beforeend','<label class="memo">Catatan pribadi<textarea maxlength="800" rows="3" placeholder="Nomor penerbangan, alamat hotel, ide tempat makan…"></textarea></label><small id="memoStatus">Hanya di browser ini. Tidak ikut dibagikan.</small>')
+ const memo=select('.memo textarea')
+ try{memo.value=localStorage.getItem(key+'-note')||''}catch{}
+ memo.oninput=()=>{try{localStorage.setItem(key+'-note',memo.value);select('#memoStatus').textContent='Tersimpan di browser ini. Tidak ikut dibagikan.'}catch{select('#memoStatus').textContent='Hanya untuk sesi ini.'}}
+ select('#zoom').onclick=()=>{
+ let i=photos.indexOf(select('#picture').getAttribute('src'))
+ content.innerHTML='<div class="panel"><h2 id="heading"></h2><img style="width:100%;max-height:62vh;object-fit:contain"><button>Foto berikutnya →</button></div>'
+ const next=content.querySelector('button')
+ function view(){content.querySelector('img').src=photos[i];content.querySelector('img').alt=t.city;select('#heading').textContent=t.city+' · '+(i+1)+'/'+photos.length}
+ next.hidden=photos.length===1;next.onclick=()=>{i=(i+1)%photos.length;view()};view();dialog.showModal()
+ }
+ select('#calendar').onclick=()=>{
+ const fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('')
+ const until=new Date(end);until.setDate(end.getDate()+1)
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ransel//Trip//ID','BEGIN:VEVENT','UID:'+t.slug+t.date+'@ransel.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+fmt(start),'DTEND;VALUE=DATE:'+fmt(until),'SUMMARY:[Contoh] Ransel '+t.city,'LOCATION:'+t.meet.replaceAll(',', '\\,'),'STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR','']
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='Ransel-'+t.slug+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+ clearAtlas=weather(title,kind)
+}
+function weather(title,kind){
+ const scene=select('.scene')
+ scene.insertAdjacentHTML('beforeend','<canvas class="air" aria-hidden="true"></canvas>')
+ select('.info').insertAdjacentHTML('beforeend','<button class="weather"></button>')
+ const el=select('.air'),ctx=el.getContext('2d'),toggle=select('.weather')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let quiet=[]
+ let on=!reduced.matches,frame,prev=0,w,h,visible=true,particles=[]
+ const rise=['bubble','ember','firefly','foam'].includes(kind)
+ const colors={bubble:'#28abbc',splash:'#18ac99',mist:'#90aebd',snow:'#91bdef',flower:'#ffab42',ember:'#fd7934',firefly:'#c4b021',foam:'#4abce1',leaf:'#ed684c',star:'#996ad5'}
+ const rand=Math.random,tau=Math.PI*2
+ function seed(x=rand()*w,y=rand()*h,burst=false){
+ const a=rand()*tau,v=burst?1+rand()*2.9:0
+ return {x,y,a,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:.22+rand()*.65,r:3+rand()*6,life:burst?52:Infinity}
+ }
+ function size(){
+ const d=Math.min(2,devicePixelRatio||1)
+ w=scene.clientWidth;h=scene.clientHeight;el.width=w*d;el.height=h*d;ctx.setTransform(d,0,0,d,0,0)
+ const origin=scene.getBoundingClientRect()
+ quiet=[...scene.querySelectorAll('header,.hello,.info')].map(e=>{
+ const b=e.getBoundingClientRect()
+ return [b.left-origin.left-5,b.top-origin.top-4,b.right-origin.left+5,b.bottom-origin.top+4]
+ })
+ particles=Array.from({length:w<640?32:62},()=>seed())
+ }
+ function paint(p){
+ const r=p.r
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.scale(r,r)
+ ctx.globalAlpha=Math.min(1,p.life/20)*(isFinite(p.life)?.99:.67)
+ ctx.strokeStyle=colors[kind];ctx.fillStyle='#fff';ctx.lineWidth=.14;ctx.beginPath()
+ if(!isFinite(p.life)&&quiet.some(([l,t,r,b])=>p.x>l&&p.x<r&&p.y>t&&p.y<b))ctx.globalAlpha*=.09
+ if(kind==='snow'){
+ ctx.strokeStyle='#fff';ctx.shadowColor='#4686cd';ctx.shadowBlur=4;ctx.lineWidth=.23
+ for(let j=0;j<6;j++){ctx.moveTo(0,0);ctx.lineTo(0,-1);ctx.moveTo(-.31,-.77);ctx.lineTo(0,-.52);ctx.lineTo(.31,-.77);ctx.rotate(tau/6)}ctx.stroke()
+ }else if(kind==='star'||kind==='flower'){
+ for(let j=0;j<(kind==='star'?4:5);j++){ctx.moveTo(0,0);if(kind==='star'){ctx.lineTo(.21,-.21);ctx.lineTo(0,-1.16);ctx.lineTo(-.21,-.21)}else ctx.bezierCurveTo(-.98,-1.2,.46,-1.6,0,0);ctx.closePath();ctx.rotate(tau/(kind==='star'?4:5))}
+ ctx.fill();ctx.stroke();ctx.fillStyle=kind==='star'?colors[kind]:'#ffbe23';ctx.beginPath();ctx.arc(0,0,.32,0,tau);ctx.fill()
+ }else if(kind==='leaf'||kind==='splash'){
+ ctx.fillStyle=colors[kind];ctx.moveTo(0,-1.1);ctx.bezierCurveTo(-1.3,1.3,1.3,1.3,0,-1.1);ctx.fill();ctx.strokeStyle='white';ctx.beginPath();ctx.moveTo(0,.84);ctx.lineTo(0,-.28);ctx.stroke()
+ }else if(kind==='mist'){
+ ctx.rotate(-p.a);ctx.lineCap='round';for(let j=0;j<3;j++){ctx.moveTo(j-1.6,j*.42);ctx.lineTo(j+.15,j*.42)}ctx.stroke()
+ }else if(kind==='bubble'||kind==='foam'){
+ ctx.arc(0,0,.85,0,tau);ctx.fillStyle='#ffffff70';ctx.fill();ctx.stroke();ctx.beginPath()
+ if(kind==='foam'){ctx.arc(.84,-.63,.32,0,tau);ctx.fill()}else{ctx.arc(0,0,.52,3.2,4.5);ctx.stroke()}
+ }else{
+ ctx.shadowBlur=11;ctx.shadowColor=ctx.fillStyle=colors[kind];ctx.globalAlpha*=.65+.35*Math.sin(3*p.a);ctx.ellipse(0,0,.42,kind==='ember'?.92:.42,0,0,tau);ctx.fill()
+ }ctx.restore()
+ }
+ function tick(now){
+ frame=requestAnimationFrame(tick)
+ if(now-prev<24)return
+ const dt=Math.min(3,(now-prev)/16.67);prev=now
+ ctx.clearRect(0,0,w,h)
+ particles=particles.filter(p=>p.life>0)
+ for(const p of particles){
+ p.a+=.013*dt;p.life-=dt
+ p.x+=(p.vx+.34*Math.sin(p.a)+(kind==='mist'?.7:0))*dt;p.y+=(p.vy+(rise?-1:1)*p.s*(kind==='mist'?.24:1))*dt;p.vx*=.94;p.vy*=.94
+ if(p.y>h+15)p.y=-10;if(p.y< -15)p.y=h+10;if(p.x>w+15)p.x=-10;if(p.x< -15)p.x=w+10
+ paint(p)
+ }
+ }
+ let last=0
+ function touch(e){
+ if(!on||!visible||e.target.closest('button,a'))return
+ const b=scene.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top
+ particles.forEach(p=>{const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<125){p.vx=dx/d*5;p.vy=dy/d*5}})
+ if(e.type==='pointerdown'||e.timeStamp-last>100){last=e.timeStamp;for(let i=0;i<(e.type==='pointerdown'?12:3)&&particles.length<115;i++)particles.push(seed(x,y,true))}
+ }
+ function run(){
+ cancelAnimationFrame(frame);toggle.textContent=(on?'Ⅱ  ':'▷  ')+title+(on?' · sentuh foto':' · nyalakan')
+ toggle.setAttribute('aria-pressed',String(on));el.hidden=!on
+ if(on&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+ }
+ toggle.onclick=()=>{on=!on;run()}
+ const ro=new ResizeObserver(size),io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()})
+ ro.observe(scene);io.observe(scene);size();run()
+ scene.addEventListener('pointermove',touch,{passive:true});scene.addEventListener('pointerdown',touch,{passive:true})
+ document.addEventListener('visibilitychange',run)
+ return ()=>{on=false;cancelAnimationFrame(frame);io.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',run)}
+}
