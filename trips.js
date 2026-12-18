@@ -22,7 +22,7 @@ let region = 0
 function card(t){
   return `<article><button class="trip" data-trip="${t.id}">
     <span class="photo"><img loading="lazy" src="${t.image}" alt=""></span>
-    <strong>${t.city}</strong><small>${t.country} · ${t.days.length} hari / ${t.days.length-1} malam</small>
+    <strong>${t.city}</strong><small>${t.country} · ${t.days.length} hari / ${t.days.length-1} malam</small><span class="open-label">Lihat undangan ↗</span>
     </button><button class="save" aria-label="Favorit ${t.city}" aria-pressed="${saved.has(t.id)}" data-save="${t.id}">${heart}</button></article>`
 }
 function render(){
@@ -38,14 +38,8 @@ function showSaved(){
   dialog.scrollTop=0
 }
 function showTrip(t){
-  const itinerary = t.days.map((day,i)=>`<p><b>Hari ${i+1}</b>${day}</p>`).join('')
-  const text = ['Ransel | '+t.city+' • Contoh rute',...t.days.map((day,i)=>'Hari '+(i+1)+' - '+day)].join('\n\n')
-  content.innerHTML = `<img src="${t.image}" alt="${t.spot}"><div class="panel">
-    Contoh rute · ${t.days.length} hari di ${t.country}
-    <h2 id="heading">${t.city}</h2>${itinerary}
-    <a class="primary" download="Ransel - ${t.city}.txt" href="data:text/plain;charset=utf-8,${encodeURIComponent(text)}">Unduh rute</a></div>`
-  dialog.showModal()
-  dialog.scrollTop=0
+  dialog.close()
+  location.hash = 'trip/' + packages[t.id].slug
 }
 document.addEventListener('click',event=>{
   const button = event.target.closest('button')

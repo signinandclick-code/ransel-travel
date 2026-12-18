@@ -4,11 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ransel | Trip grup kecil di Indonesia dan dunia</title>
 <link rel="stylesheet" href="style.css">
-<body>
+<body data-start="trip/jepang">
+<div id="catalog">
 <section id="home">
 <img id="cover" src="images/0.webp" alt="Pulau Padar">
 <header>
-<a class="brand" href="#home"><svg viewBox="0 0 52 38" aria-hidden="true"><circle cx="35" cy="8" r="6" fill="#ffda54" stroke="none"/><path d="M3 32 19 6l16 26H3m23-1 10-13 12 14H35M13 17l6 4 6-4" stroke-width="4"/></svg>ransel</a>
+<a class="brand" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--sun)" stroke="none"><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(0 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(45 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(90 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(135 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(180 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(225 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(270 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="26" transform="rotate(315 50 50)"/></g><g stroke="var(--ink)" stroke-width="5"><path d="M41 39v7M59 39v7M32 54C36 73 64 73 68 54"/></g></svg>ransel</a>
 <nav><a href="#trips">Destinasi</a><a href="#about">Tentang kami</a><a href="#faq">FAQ</a></nav>
 <button id="saved">Favorit</button>
 </header>
@@ -26,8 +27,10 @@
 <footer><section id="about"><h2>Tentang Ransel</h2><p>Ransel merancang perjalanan grup kecil untuk kamu yang ingin berangkat sendiri dan punya teman menjelajah. Di tiap rute, ada waktu untuk makan bersama, mencoba hal baru, dan jalan sendiri.</p></section>
 <section id="faq"><h2>Pertanyaan umum</h2>
 <details><summary>Bisa ikut tanpa teman?</summary>Tentu. Kamu bisa datang sendiri dan bertemu peserta lain di titik kumpul pada hari pertama.</details>
-<details><summary>Bagaimana cara menyimpan trip?</summary>Tekan ikon hati di foto. Buka Favorit untuk melihat pilihanmu di browser ini. Unduh rute dari detail trip untuk menyimpan salinannya.</details>
-<details><summary>Kapan bisa pesan dan lihat harga?</summary>Rute di sini masih berupa contoh. Harga dan tanggal keberangkatan belum tersedia. Pemesanan belum dibuka.</details></section></footer>
-<dialog aria-labelledby="heading"><button id="close" aria-label="Tutup">×</button><div id="content"></div></dialog>
+<details><summary>Bagaimana cara menyimpan trip?</summary>Tekan ikon hati di foto. Buka Favorit untuk melihat pilihanmu di browser ini. Unduh booklet dari undangan untuk menyimpan salinannya.</details>
+<details><summary>Kapan bisa pesan dan lihat harga?</summary>Rute di sini masih berupa contoh. Harga dan tanggal yang tertera adalah simulasi. Pemesanan belum dibuka.</details></section></footer>
+</div><dialog aria-labelledby="heading"><button id="close" aria-label="Tutup">×</button><div id="content"></div></dialog>
+<main id="invite" hidden></main>
 <script src="trips.js"></script>
+<script src="invite.js"></script>
 </body></html>
