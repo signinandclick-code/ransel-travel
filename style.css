@@ -222,4 +222,3 @@ textarea{width:100%;min-height:130px;font:inherit}
 @media(max-width:780px){.decision #open{font-size:clamp(18px,5vw,25px)}.decision{gap:4vw}.tabs button{padding:0 11px}.tabs{gap:5px}.day h3{font-size:24px}}
 @media print{.tabs,.note,#open,.scene .decision #open{display:none!important}.days .day[hidden],.days .day{display:block!important;break-inside:avoid;margin:20px 0}.day li{padding-bottom:6px}.spread aside{position:static}.day{font-size:13px}}
 
-.soundtrack{margin:0 0 30px;background:#efe6ff;border-radius:20px;padding:15px}.soundtrack iframe{display:block;border:none;border-radius:12px;margin:12px 0}.soundtrack a{text-decoration:underline;font-size:14px}.spread aside:has(.soundtrack){position:static}@media print{.soundtrack{display:none}}
