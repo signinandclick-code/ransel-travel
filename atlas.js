@@ -72,13 +72,13 @@ function mountAtlas(t,plan,lodging,photos,start,end){
  clearAtlas=weather(title,kind)
 }
 function weather(title,kind){
- const scene=select('.scene')
+ const scene=invite
  scene.insertAdjacentHTML('beforeend','<canvas class="air" aria-hidden="true"></canvas>')
  select('.info').insertAdjacentHTML('beforeend','<button class="weather"></button>')
  const el=select('.air'),ctx=el.getContext('2d'),toggle=select('.weather')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let quiet=[]
- let on=!reduced.matches,frame,prev=0,w,h,visible=true,particles=[]
+ let on=!reduced.matches,frame,prev=0,w,h,particles=[]
  const rise=['bubble','ember','firefly','foam'].includes(kind)
  const colors={bubble:'#28abbc',splash:'#18ac99',mist:'#90aebd',snow:'#91bdef',flower:'#ffab42',ember:'#fd7934',firefly:'#c4b021',foam:'#4abce1',leaf:'#ed684c',star:'#996ad5'}
  const rand=Math.random,tau=Math.PI*2
@@ -86,14 +86,21 @@ function weather(title,kind){
  const a=rand()*tau,v=burst?1+rand()*2.9:0
  return {x,y,a,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:.22+rand()*.65,r:3+rand()*6,life:burst?52:Infinity}
  }
+ let insideTop=0,dirty=true
+ function markText(){
+  insideTop=select('#inside').getBoundingClientRect().top
+  quiet=[...scene.querySelectorAll('header,.hello,.info,.day li,.packing label,.answers summary,.notes p,.cost p,#request,.quick,.tabs')].map(e=>{
+   const b=e.getBoundingClientRect()
+   return [b.left-5,b.top-4,b.right+5,b.bottom+4]
+  }).filter(b=>b[3]>0&&b[1]<h)
+  dirty=false
+ }
+ function moved(){dirty=true}
  function size(){
  const d=Math.min(2,devicePixelRatio||1)
- w=scene.clientWidth;h=scene.clientHeight;el.width=w*d;el.height=h*d;ctx.setTransform(d,0,0,d,0,0)
- const origin=scene.getBoundingClientRect()
- quiet=[...scene.querySelectorAll('header,.hello,.info')].map(e=>{
- const b=e.getBoundingClientRect()
- return [b.left-origin.left-5,b.top-origin.top-4,b.right-origin.left+5,b.bottom-origin.top+4]
- })
+ w=document.documentElement.clientWidth;h=window.innerHeight
+ el.width=w*d;el.height=h*d;ctx.setTransform(d,0,0,d,0,0)
+ markText()
  particles=Array.from({length:w<640?32:62},()=>seed())
  }
  function paint(p){
@@ -101,7 +108,8 @@ function weather(title,kind){
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.scale(r,r)
  ctx.globalAlpha=Math.min(1,p.life/20)*(isFinite(p.life)?.99:.67)
  ctx.strokeStyle=colors[kind];ctx.fillStyle='#fff';ctx.lineWidth=.14;ctx.beginPath()
- if(!isFinite(p.life)&&quiet.some(([l,t,r,b])=>p.x>l&&p.x<r&&p.y>t&&p.y<b))ctx.globalAlpha*=.09
+ if(!isFinite(p.life)&&p.y>=insideTop)ctx.globalAlpha*=.67
+ if(!isFinite(p.life)&&quiet.some(([l,t,r,b])=>p.x>l&&p.x<r&&p.y>t&&p.y<b))ctx.globalAlpha*=p.y>=insideTop?.43:.09
  if(kind==='snow'){
  ctx.strokeStyle='#fff';ctx.shadowColor='#4686cd';ctx.shadowBlur=4;ctx.lineWidth=.23
  for(let j=0;j<6;j++){ctx.moveTo(0,0);ctx.lineTo(0,-1);ctx.moveTo(-.31,-.77);ctx.lineTo(0,-.52);ctx.lineTo(.31,-.77);ctx.rotate(tau/6)}ctx.stroke()
@@ -123,6 +131,7 @@ function weather(title,kind){
  frame=requestAnimationFrame(tick)
  if(now-prev<24)return
  const dt=Math.min(3,(now-prev)/16.67);prev=now
+ if(dirty)markText()
  ctx.clearRect(0,0,w,h)
  particles=particles.filter(p=>p.life>0)
  for(const p of particles){
@@ -134,20 +143,28 @@ function weather(title,kind){
  }
  let last=0
  function touch(e){
- if(!on||!visible||e.target.closest('button,a'))return
- const b=scene.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top
+ if(!on||e.target.closest('button,a,input,label,textarea,summary'))return
+ const x=e.clientX,y=e.clientY
  particles.forEach(p=>{const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<125){p.vx=dx/d*5;p.vy=dy/d*5}})
  if(e.type==='pointerdown'||e.timeStamp-last>100){last=e.timeStamp;for(let i=0;i<(e.type==='pointerdown'?12:3)&&particles.length<115;i++)particles.push(seed(x,y,true))}
  }
  function run(){
- cancelAnimationFrame(frame);toggle.textContent=(on?'Ⅱ  ':'▷  ')+title+(on?' · sentuh foto':' · nyalakan')
+ cancelAnimationFrame(frame);toggle.textContent=(on?'Ⅱ  ':'▷  ')+title+(on?' · sentuh layar':' · nyalakan')
  toggle.setAttribute('aria-pressed',String(on));el.hidden=!on
- if(on&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+ if(on&&!document.hidden)frame=requestAnimationFrame(tick)
  }
  toggle.onclick=()=>{on=!on;run()}
- const ro=new ResizeObserver(size),io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()})
- ro.observe(scene);io.observe(scene);size();run()
- scene.addEventListener('pointermove',touch,{passive:true});scene.addEventListener('pointerdown',touch,{passive:true})
+ const ac=new AbortController(),opts={passive:true,signal:ac.signal}
+ const ro=new ResizeObserver(moved)
+ ro.observe(scene);size();run()
+ window.addEventListener('resize',size,opts)
+ window.addEventListener('scroll',moved,opts)
+ scene.addEventListener('pointermove',touch,opts)
+ scene.addEventListener('pointerdown',touch,opts)
+ scene.addEventListener('touchmove',e=>{
+  const p=e.touches[0]
+  if(p)touch({target:e.target,clientX:p.clientX,clientY:p.clientY,timeStamp:e.timeStamp})
+ },opts)
  document.addEventListener('visibilitychange',run)
- return ()=>{on=false;cancelAnimationFrame(frame);io.disconnect();ro.disconnect();document.removeEventListener('visibilitychange',run)}
+ return ()=>{on=false;cancelAnimationFrame(frame);ac.abort();ro.disconnect();document.removeEventListener('visibilitychange',run)}
 }

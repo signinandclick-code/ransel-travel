@@ -223,7 +223,7 @@ textarea{width:100%;min-height:130px;font:inherit}
 @media print{.tabs,.note,#open,.scene .decision #open{display:none!important}.days .day[hidden],.days .day{display:block!important;break-inside:avoid;margin:20px 0}.day li{padding-bottom:6px}.spread aside{position:static}.day{font-size:13px}}
 
 .scene{position:relative;background:radial-gradient(ellipse at 79% 44%,var(--tint),transparent 51%),var(--paper)}
-.air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.air{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .scene header,.hello,.info{position:relative;z-index:3}
 .weather{font-size:13px;border-bottom:1px dashed currentColor;min-height:40px}
 .quick,.pinlinks,.tourline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px}
@@ -262,3 +262,11 @@ textarea{width:100%;min-height:130px;font:inherit}
 .journal p{max-width:48ch;margin:16px auto}
 .memo textarea{display:block;width:100%;margin-top:8px;font:inherit;color:inherit;background:#fff9;border:1px solid #33194445;border-radius:14px;padding:12px;resize:vertical}
 @media print{.memo,#memoStatus,#storage{display:none!important}}
+@media screen{
+#inside .journal{background:linear-gradient(var(--lilac),color-mix(in srgb,var(--tint) 48%,var(--paper)))}
+#inside .spread{background:linear-gradient(color-mix(in srgb,var(--tint) 48%,var(--paper)),var(--paper) 42%)}
+#inside .readiness{background:linear-gradient(var(--paper) 50%,color-mix(in srgb,var(--tint) 42%,var(--paper)))}
+#inside .tabs button[aria-pressed=false],#inside .day li:before,#inside .gallery:before{background:var(--tint)}
+#inside .cost{border-top:6px solid var(--tint)}
+#inside .cost h2{color:var(--tint)}
+}
