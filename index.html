@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ransel | Trip grup kecil di Indonesia dan dunia</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<section id="home">
+<img id="cover" src="images/0.webp" alt="Pulau Padar">
+<header>
+<a class="brand" href="#home"><svg viewBox="0 0 52 38" aria-hidden="true"><circle cx="35" cy="8" r="6" fill="#ffda54" stroke="none"/><path d="M3 32 19 6l16 26H3m23-1 10-13 12 14H35M13 17l6 4 6-4" stroke-width="4"/></svg>ransel</a>
+<nav><a href="#trips">Destinasi</a><a href="#about">Tentang kami</a><a href="#faq">FAQ</a></nav>
+<button id="saved">Favorit</button>
+</header>
+<div class="intro">
+<h1>Pergi sendiri,<br><em>pulang berteman.</em></h1>
+<p>Jelajahi Indonesia dan dunia bareng grup kecil.<br> Pilih tujuanmu, kenalan di perjalanan.</p>
+<a class="primary" href="#trips">Jelajahi trip <span aria-hidden="true">↓</span></a>
+</div>
+<div class="controls"><div id="progress"></div><button id="place"></button><button id="prev" aria-label="Foto sebelumnya">←</button><button id="next" aria-label="Foto berikutnya">→</button></div>
+</section>
+<main id="trips">
+<div class="tools"><h2>Pilih tujuanmu</h2><div id="filters"><button aria-pressed="true">Semua</button><button>Indonesia</button><button>Internasional</button></div></div>
+<div id="grid"></div>
+</main>
+<footer><section id="about"><h2>Tentang Ransel</h2><p>Ransel merancang perjalanan grup kecil untuk kamu yang ingin berangkat sendiri dan punya teman menjelajah. Di tiap rute, ada waktu untuk makan bersama, mencoba hal baru, dan jalan sendiri.</p></section>
+<section id="faq"><h2>Pertanyaan umum</h2>
+<details><summary>Bisa ikut tanpa teman?</summary>Tentu. Kamu bisa datang sendiri dan bertemu peserta lain di titik kumpul pada hari pertama.</details>
+<details><summary>Bagaimana cara menyimpan trip?</summary>Tekan ikon hati di foto. Buka Favorit untuk melihat pilihanmu di browser ini. Unduh rute dari detail trip untuk menyimpan salinannya.</details>
+<details><summary>Kapan bisa pesan dan lihat harga?</summary>Rute di sini masih berupa contoh. Harga dan tanggal keberangkatan belum tersedia. Pemesanan belum dibuka.</details></section></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Tutup">×</button><div id="content"></div></dialog>
+<script src="trips.js"></script>
+</body></html>
