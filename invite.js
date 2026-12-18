@@ -210,9 +210,14 @@ function renderInvitation(t){
   pax.oninput=total
   select('#request').onsubmit=event=>{
     event.preventDefault()
-    const message=`Halo Ransel, saya tertarik trip ${t.city} untuk ${pax.value} orang. Saya lihat contoh jadwal ${dates} dengan estimasi total ${money(total())}. Boleh minta tanggal dan harga resminya?`
+    let message=`Halo Ransel, saya tertarik trip ${t.city} untuk ${pax.value} orang. Saya lihat contoh jadwal ${dates} dengan estimasi total ${money(total())}. Boleh minta tanggal dan harga resminya?`
+    const data=new FormData(event.currentTarget)
+    for(const [key,label] of [['traveler','Nama'],['preference','Pilihan'],['documentStatus','Dokumen'],['comment','Catatan']]){
+      const v=data.get(key)?.trim()
+      if(v&&!v.startsWith('Belum '))message+='\n'+label+': '+v
+    }
     content.innerHTML='<div class="panel"><h2 id="heading">Draf WhatsApp</h2><p></p><a class="primary" target="_blank" rel="noopener">Pilih kontak di WhatsApp ↗</a></div>'
-    content.querySelector('p').textContent=message
+    content.querySelector('p').style.whiteSpace='pre-line';content.querySelector('p').textContent=message
     content.querySelector('a').href='https://wa.me/?text='+encodeURIComponent(message)
     dialog.showModal()
   }

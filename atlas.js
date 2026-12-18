@@ -16,46 +16,49 @@ function mountAtlas(t,plan,lodging,photos,start,end){
  const [title,color,kind,ride,note,food,items,game]=atlas[t.id]
  invite.style.setProperty('--tint',color)
  const overseas=t.country!=='Indonesia'
- const list=[overseas?'Paspor dan dokumen masuk':'Identitas diri','Tiket dan rute ke titik kumpul','Obat pribadi dan kontak darurat',...items.split('|')]
  const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' '+t.country)
- const key='ransel-list-'+t.slug+'-'+t.date
  const link=(q,s)=>`<a href="${map(q)}" target="_blank" rel="noopener">${s} ↗</a>`
  const jump=(cls,label)=>`<button data-go="${cls}">${label}</button>`
- const faq=[
- ['Boleh datang sendiri?', 'Boleh. Kita bertemu di '+t.meet+'. Konfirmasi teman sekamar atau minta estimasi kamar sendiri sebelum menyetujui penawaran.'],
- ['Kapan harus tiba?', 'Jam kumpul belum ditetapkan. Tunggu jadwal tertulis sebelum membeli tiket. '+plan.at(-1).at(-1)],
- ['Bagaimana kalau cuaca berubah?', 'Pendamping akan mengecek kondisi setempat. Tanyakan kegiatan pengganti dan selisih biaya jika agenda berubah.'],
- ['Ada alergi atau kebutuhan khusus?', 'Tuliskan kebutuhan makan, akses kursi roda, atau jeda ibadah di draf pertanyaan. Minta konfirmasi fasilitas dari penyelenggara.'],
- ['Bisa ganti tanggal atau batal?', 'Belum ada ketentuan final untuk paket contoh ini. Minta batas waktu perubahan, biaya pembatalan, dan ketentuan pengembalian dana secara tertulis.']]
- select('.journal').insertAdjacentHTML('beforeend',`
+ const missing='<span class="needed">(perlu dibuat)</span>'
+ const fields=rows=>'<dl class="facts">'+rows.filter(Boolean).map(([name,value])=>`<div><dt>${name}</dt><dd>${value||missing}</dd></div>`).join('')+'</dl>'
+ const titles=['Ringkasan trip','Tentang Ransel','Rute & transportasi','Sorotan destinasi','Itinerary','Akomodasi','Harga & promo','Booking & ketentuan','Tanya & booking']
+ const chapter=(n,body,cls='')=>`<section class="promo step${n} ${cls}"><small>RANSEL　/　0${n}</small><h2>${titles[n-1]}</h2>${body}</section>`
+ const journal=select('.journal')
+ journal.classList.add('step1')
+ journal.querySelector('.chapter').textContent='01　/　Selangkah lagi ke'
+ journal.insertAdjacentHTML('beforeend',`
  <p>${t.story}</p>
- <div class="quick">${jump('days','Agenda')}${jump('guide','Panduan')}${jump('packing','Checklist')}${jump('cost','Harga')}<button id="calendar">＋ Kalender</button></div>
- <div class="tourline">${routes[t.id].map((r,i)=>`<div><small>STOP 0${i+1}</small>${link(r+' '+(t.id===2?'Krabi':t.id===8?'Seoul':t.id===9?'Istanbul':''),r)}</div>`).join('')}</div>`)
+ <div class="quick">${jump('step7','Harga & promo')}${jump('step9','Tanya trip')}<button id="calendar">＋ Kalender</button></div>
+ ${fields([['Durasi',plan.length+' hari · '+(plan.length-1)+' malam'],['Rute',routes[t.id].join(' · ')],['Dokumentasi'],overseas&&['Bantuan visa']])}`)
+ const spread=select('.spread')
+ spread.classList.add('step5')
+ spread.querySelector('small').prepend('05　/　')
+ spread.querySelector('h2').textContent='Itinerary '+plan.length+'H'+(plan.length-1)+'M'
+ spread.insertAdjacentHTML('beforebegin',
+ chapter(2,`<p class="lead">${select('#about p').textContent}</p>${fields([['Bisa ikut sendiri','Bertemu teman seperjalanan di '+t.meet+'.'],['Aktivitas bersama',game],['Foto & video perjalanan'],overseas&&['Layanan pengurusan visa'],['Ulasan & rating']])}`)+
+ chapter(3,`<p class="lead">${note}</p>${fields([['Titik kumpul',link(t.meet+' '+t.city,t.meet)],['Jadwal berangkat · rute, operator & jam'],['Transportasi lokal',ride],['Jadwal perpindahan antarlokasi'],['Akhir perjalanan',plan.at(-1).at(-1)],['Jadwal pulang · rute, operator & jam']])}<p>Tiket menuju dan dari kota tujuan di luar simulasi harga.</p>`)+
+ chapter(4,`<div class="views">${photos.map((src,i)=>`<button data-view="${i}" aria-label="Perbesar foto ${t.city} ${i+1}"><img src="${src}" alt="${t.city}" loading="lazy"><span>0${i+1}　⤢</span></button>`).join('')}</div>
+ <div class="tourline">${routes[t.id].map((r,i)=>`<div><small>STOP 0${i+1}</small>${link(r+' '+(t.id===2?'Krabi':t.id===8?'Seoul':t.id===9?'Istanbul':''),r)}</div>`).join('')}</div>
+ <p><b>Kuliner lokal</b> · ${food}</p>${fields([['Foto & deskripsi tiap lokasi']])}`))
  select('.spread aside').insertAdjacentHTML('beforeend',`<div class="pinlinks">${link(t.meet+' '+t.city,'Peta titik kumpul')}<button id="zoom">Perbesar foto ⤢</button></div>`)
- select('.cost').insertAdjacentHTML('beforebegin',`
- <section class="guide"><small>CATATAN RANSEL　/　${t.city.toUpperCase()}</small><h2>Kenali perjalananmu</h2>
- <div class="notes">${[['01　Mobilitas',ride,note],['02　Tempat bermalam',lodging,t.id===3?'Malam 1, 2 dan 4 di hotel Hanoi. Malam 3 di kabin kapal Ha Long.':(plan.length-1)+' malam di area ini. Usulan kamar berdua, hotel final menyusul.'],['03　Rekomendasi kuliner','Rasa lokal',food],['04　Main bareng','Tantangan grup',game]].map(([a,b,c])=>`<div><small>${a}</small><h3>${b}</h3><p>${c}</p></div>`).join('')}</div></section>
- <div class="readiness"><section class="packing"><small>PERSIAPAN　/　<span id="packed"></span></small><h2>Sudah siap?</h2>
- <progress max="${list.length}" value="0"></progress>
- ${list.map((x,i)=>`<label><input type="checkbox" value="${i}">${x}</label>`).join('')}
- <small id="storage">Tersimpan di browser ini.</small></section>
- <section class="answers"><small>SEBELUM BERANGKAT</small><h2>Tanya Ransel</h2>
- ${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
- <h3>Cara ikut trip</h3><ol><li>Hitung estimasi sesuai jumlah peserta.</li><li>Siapkan draf dan pilih kontak tujuan di WhatsApp.</li><li>Minta jadwal, ketersediaan, dan penawaran resmi. Demo ini belum menerima pembayaran.</li></ol></section></div>`)
- invite.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select('.'+b.dataset.go).scrollIntoView())
- const boxes=[...invite.querySelectorAll('.packing input')]
- try{const packed=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach(b=>b.checked=packed.includes(b.value))}catch{}
- function update(){
- const picked=boxes.filter(b=>b.checked).map(b=>b.value)
- select('#packed').textContent=picked.length+' dari '+boxes.length
- select('.packing progress').value=picked.length
- try{localStorage.setItem(key,JSON.stringify(picked))}catch{select('#storage').textContent='Hanya untuk sesi ini.'}
- }
- select('.packing').onchange=update;update()
- select('.packing').insertAdjacentHTML('beforeend','<label class="memo">Catatan pribadi<textarea maxlength="800" rows="3" placeholder="Nomor penerbangan, alamat hotel, ide tempat makan…"></textarea></label><small id="memoStatus">Hanya di browser ini. Tidak ikut dibagikan.</small>')
- const memo=select('.memo textarea')
- try{memo.value=localStorage.getItem(key+'-note')||''}catch{}
- memo.oninput=()=>{try{localStorage.setItem(key+'-note',memo.value);select('#memoStatus').textContent='Tersimpan di browser ini. Tidak ikut dibagikan.'}catch{select('#memoStatus').textContent='Hanya untuk sesi ini.'}}
+ select('.days').insertAdjacentHTML('beforeend',fields([['Foto dan cerita per hari'],['Jam kegiatan & restoran terkonfirmasi']]))
+ const cost=select('.cost'),form=select('#request')
+ cost.classList.add('step7')
+ cost.insertAdjacentHTML('beforebegin',chapter(6,fields([['Area menginap',lodging],['Jumlah malam',t.id===3?'Hotel Hanoi pada malam 1, 2 dan 4. Kabin kapal Ha Long pada malam 3.':(plan.length-1)+' malam'],['Kamar','Berdua · termasuk sarapan'],['Nama & alamat hotel'],['Kelas hotel',t.id===1?'Bintang 3 (usulan)':''],['Foto & fasilitas hotel']])))
+ cost.insertAdjacentHTML('afterbegin','<div class="pricehead"><small>RANSEL　/　07</small><h2>Harga & promo</h2></div>')
+ cost.insertAdjacentHTML('beforeend',fields([['Harga resmi per peserta'],['Minimal peserta'],['Tambahan kamar sendiri'],['Bonus dokumentasi']]))
+ cost.insertAdjacentHTML('afterend',
+ chapter(8,`<h3>Alur pendaftaran</h3>${fields([['01 · Cek tanggal & kuota','Siapkan pertanyaan lewat formulir di bawah.'],['02 · Uang muka & batas pembayaran'],['03 · Pelunasan'],['Rekening resmi & nama penerima']])}<h3>Syarat tour</h3>${fields([['Pendaftaran & kuota'],[overseas?'Paspor, visa & dokumen':'Dokumen perjalanan'],['Perubahan jadwal & pembatalan'],['Pengembalian dana & keadaan kahar']])}<p>Simulasi saja. Pemesanan dan pembayaran belum dibuka.</p>`)+
+ chapter(9,'<div class="formslot"></div>')+
+ `<section class="promo contact"><h2>Kontak Ransel</h2>${fields([['WhatsApp resmi'],['Email'],['Website',location.hostname?'<a href="#home">Katalog Ransel ↗</a>':''],['Instagram'],['Nama badan usaha & alamat kantor']])}</section>`)
+ select('.formslot').append(form)
+ form.insertAdjacentHTML('afterbegin','<label>Nama lengkap<input name="traveler" autocomplete="name" maxlength="80"></label>')
+ select('#total').insertAdjacentHTML('beforebegin',`<label>Pilihan trip<select name="preference"><option>Belum memilih</option><option>Open trip</option><option>Private trip</option></select></label>
+ ${overseas?'<label>Status paspor / visa<select name="documentStatus"><option>Belum diisi</option><option>Perlu informasi dokumen</option><option>Paspor siap</option><option>Dokumen lengkap</option></select></label>':''}
+ <label>Catatan / preferensi bulan<textarea rows="2" name="comment" maxlength="300"></textarea></label>`)
+ journal.insertAdjacentHTML('afterend',`<details class="contents"><summary>Daftar isi promo</summary><div>${titles.map((x,i)=>jump('step'+(i+1),'0'+(i+1)+'　'+x)).join('')}</div></details>`)
+ invite.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{select('.contents').open=false;select('.'+b.dataset.go).scrollIntoView()})
+ invite.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{select('#picture').src=photos[+b.dataset.view];select('#zoom').click()})
  select('#zoom').onclick=()=>{
  let i=photos.indexOf(select('#picture').getAttribute('src'))
  content.innerHTML='<div class="panel"><h2 id="heading"></h2><img style="width:100%;max-height:62vh;object-fit:contain"><button>Foto berikutnya →</button></div>'
@@ -89,7 +92,7 @@ function weather(title,kind){
  let insideTop=0,dirty=true
  function markText(){
   insideTop=select('#inside').getBoundingClientRect().top
-  quiet=[...scene.querySelectorAll('header,.hello,.info,.day li,.packing label,.answers summary,.notes p,.cost p,#request,.quick,.tabs')].map(e=>{
+  quiet=[...scene.querySelectorAll('header,.hello,.info,.day li,.facts,.promo p,.contents,.cost p,#request,.quick,.tabs')].map(e=>{
    const b=e.getBoundingClientRect()
    return [b.left-5,b.top-4,b.right+5,b.bottom+4]
   }).filter(b=>b[3]>0&&b[1]<h)

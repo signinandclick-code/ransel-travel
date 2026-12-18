@@ -270,3 +270,33 @@ textarea{width:100%;min-height:130px;font:inherit}
 #inside .cost{border-top:6px solid var(--tint)}
 #inside .cost h2{color:var(--tint)}
 }
+.promo{padding:54px var(--pad)}
+.promo h2,.pricehead h2{margin:8px 0 24px;font:clamp(30px,4vw,62px)/1.12 Bloom;letter-spacing:-.04em}
+.promo h3{margin:30px 0 10px}
+.lead{max-width:64ch;font-size:1.13em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;text-align:left;margin:18px 0 0}
+.facts div{padding:15px 0;border-top:1px dashed color-mix(in srgb,currentColor 30%,transparent)}
+.facts dt{font-weight:bold;font-size:15px}
+.facts dd{margin:4px 0;overflow-wrap:anywhere}
+.needed{font:italic 16px Georgia,serif;color:#775270}
+.step3,.step6,.step9{background:color-mix(in srgb,var(--tint) 48%,var(--paper))}
+.journal .facts{max-width:800px;margin:32px auto 0}
+.contents{margin:0 var(--pad);border-bottom:1px solid #33194444}
+.contents div{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.contents button{text-align:left}
+.views{display:flex;gap:12px}
+.views button{position:relative;flex:1;min-width:0}
+.views img{width:100%;height:clamp(160px,24vw,380px);object-fit:cover;border-radius:22px;display:block}
+.views span{position:absolute;bottom:10px;right:10px;border-radius:28px;padding:4px 10px;background:var(--paper);font-size:13px}
+.pricehead{grid-column:1/-1}
+.cost .facts{grid-template-columns:1fr;margin:0}
+.cost .needed{color:#edd8ff}
+#request{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+#request label{display:block;font-weight:bold}
+#request :is(input,textarea,select){display:block;font:16px DM;color:var(--ink);width:100%;padding:13px;border:1px solid #33194455;background:white;border-radius:12px;margin:6px 0}
+#request :is(label:has(textarea),output,button,p){grid-column:1/-1}
+#request output{font-size:22px;font-weight:bold}
+#request .primary{background:var(--ink);color:white;margin:0}
+.contact{padding-bottom:90px}
+@media(max-width:720px){.promo{padding:36px 5%}.facts,#request{grid-template-columns:1fr}.views{overflow-x:auto;scroll-snap-type:x mandatory}.views button{flex:0 0 77%;scroll-snap-align:start}.views img{height:210px}.views button:only-child{flex-basis:100%}}
+@media print{.contents,.step9{display:none}.promo{padding:12px}.facts div{break-inside:avoid}.cost .needed{color:inherit}}
