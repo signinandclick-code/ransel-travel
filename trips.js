@@ -22,7 +22,7 @@ let region = 0
 function card(t){
   return `<article><button class="trip" data-trip="${t.id}">
     <span class="photo"><img loading="lazy" src="${t.image}" alt=""></span>
-    <strong>${t.city}</strong><small>${t.country} · ${t.days.length} hari / ${t.days.length-1} malam</small><span class="open-label">Lihat undangan ↗</span>
+    <strong>${t.city}</strong><small>${t.country} · ${t.days.length} hari / ${t.days.length-1} malam</small><span class="open-label">Eksplor Keseruan ↗</span>
     </button><button class="save" aria-label="Favorit ${t.city}" aria-pressed="${saved.has(t.id)}" data-save="${t.id}">${heart}</button></article>`
 }
 function render(){

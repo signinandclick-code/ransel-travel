@@ -19,25 +19,49 @@ const logo = select('.brand').innerHTML
 const money = amount => 'Rp'+amount.toLocaleString('id-ID')
 const formatDate = date => date.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})
 const themes=[["Senja di Padar", "musik/00.mp3"], ["Embun di Gion", "musik/01.mp3"], ["Ombak Railay", "musik/02.mp3"], ["Kabut Ha Long", "musik/03.mp3"], ["Pagi Ubud", "musik/04.mp3"], ["Fajar Bromo", "musik/05.mp3"], ["Batu dan Cahaya", "musik/06.mp3"], ["Angin Merese", "musik/07.mp3"], ["Neon Hongdae", "musik/08.mp3"], ["Feri Bosporus", "musik/09.mp3"]]
-let timer,music
+let timer,music,manualPause=false,detachMusic
 function stopEffects(){
  clearInterval(timer)
+ detachMusic?.()
  music?.pause()
  music=null
 }
-async function toggleMusic(t){
+function startTheme(t){
  const button=select('#music')
- const player=music ||= new Audio(themes[t.id][1])
+ const player=music=new Audio(themes[t.id][1])
  player.loop=true
  player.volume=.55
- if(!player.paused){player.pause()}
- else {
-  try{await player.play()}
-  catch(e){if(music===player && e.name!=='AbortError')button.textContent='Coba lagi';return}
+ const sync=()=>{
+   if(player!==music)return
+   button.textContent=player.paused?'♫ Putar musik':'Ⅱ Jeda musik'
+   button.setAttribute('aria-pressed',String(!player.paused))
  }
- if(music!==player)return
- button.textContent=player.paused?'♫ Lanjutkan':'Ⅱ Jeda musik'
- button.setAttribute('aria-pressed',String(!player.paused))
+ const events=['click','keydown','touchend']
+ const retry=e=>{
+   if(manualPause||player!==music||!player.paused||e.target.closest?.('#music')||e.repeat)return
+   play()
+ }
+ detachMusic=()=>events.forEach(name=>document.removeEventListener(name,retry,true))
+ function play(){
+   player.play().catch(err=>{
+     if(player!==music||err.name==='AbortError')return
+     sync()
+     if(err.name!=='NotAllowedError')button.textContent='Coba lagi'
+   })
+ }
+ player.onplaying=()=>{if(player===music){detachMusic();sync()}}
+ player.onpause=sync
+ button.onclick=()=>{
+   detachMusic()
+   manualPause=!player.paused
+   if(manualPause)player.pause()
+   else play()
+   sync()
+ }
+ if(!manualPause){
+   events.forEach(name=>document.addEventListener(name,retry,true))
+   play()
+ }
 }
 const routes=[
   ['Kelor','Padar','Pink Beach'],['Gion','Arashiyama','Uji'],['Ao Nang','Railay','Hong Island'],
@@ -86,14 +110,14 @@ function renderInvitation(t){
         <div class="info">
           <p>${greetings[t.id]}</p>
           <div class="when"><strong>${t.days.length} hari, ${t.days.length-1} malam</strong><span>${dates}</span></div>
-          <div class="decision"><button class="primary" id="open">Buka undangan <span>↓</span></button>
+          <div class="decision"><button class="primary" id="open">Eksplor Keseruan <span>↓</span></button>
           <div class="price"><small>Harga contoh / orang</small><b>${money(t.price)}</b></div></div>
           <button class="personalize">Buat undangan personal</button><div style="font-size:13px;margin:4px 0;color:#563f60">♫ Tema perjalanan · ${themes[t.id][0]}</div>
         </div>
       </section>
       <svg class="wave" viewBox="0 0 1440 75" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q180 86 415 40 T920 33 T1440 7 V76H0Z"/></svg>
     </div>
-    <div id="inside" hidden>
+    <div id="inside">
       <div class="journal">
         <div class="chapter">Selangkah lagi ke</div>
         <h2>${t.city}</h2>
@@ -134,10 +158,9 @@ function renderInvitation(t){
   }
   countdown()
   timer=setInterval(countdown,30000)
-  select('#music').onclick=()=>toggleMusic(t)
+  startTheme(t)
   select('.personalize').onclick=()=>personalize(t,guest)
   select('#open').onclick=()=>{
-    select('#inside').hidden=false
     select('#inside').scrollIntoView()
   }
   let position=photos.length>1?1:0
