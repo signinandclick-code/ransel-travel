@@ -1,6 +1,6 @@
 const trips = [
   ['Labuan Bajo','Indonesia','Pulau Padar','Bertemu di Labuan Bajo dan makan malam di Kampung Ujung.','Naik kapal ke Pulau Kelor dan snorkeling di Manjarite.','Trekking di Padar, lalu bersantai di Pink Beach.','Cari oleh-oleh di kota sebelum ke bandara.'],
-  ['Kyoto','Jepang','Kyoto','Bertemu di Stasiun Kyoto dan jelajahi Gion.','Susuri gerbang Fushimi Inari dan cicipi jajanan Nishiki Market.','Jalan pagi di Arashiyama dan piknik di tepi Sungai Katsura.','Naik kereta ke Uji untuk mencoba teh lokal.','Mampir ke Kiyomizu-dera sebelum kembali ke stasiun.'],
+  ["Tokyo & Fuji", "Jepang", "Kawaguchiko", "Selamat datang di Tokyo", "Dari Asakusa ke tepi Sumida", "Sehari mencari Fuji", "Keajaiban Disneyland", "Shibuya dalam satu bingkai", "Oleh-oleh terakhir"],
   ['Krabi','Thailand','Krabi','Bertemu di Ao Nang dan menikmati senja di pantai.','Naik perahu ke Railay dan jalan ke Phra Nang.','Jelajahi laguna Hong Island dan snorkeling jika cuaca mendukung.','Sarapan bersama sebelum menuju bandara.'],
   ['Hanoi & Ha Long','Vietnam','Teluk Ha Long','Bertemu di Hanoi dan berburu kuliner di Old Quarter.','Kunjungi Temple of Literature dan coba kopi telur.','Berangkat ke Ha Long untuk berlayar di antara pulau kapur.','Kayak pagi bersama pemandu dan kembali ke Hanoi.','Jalan pagi di Danau Hoan Kiem sebelum pulang.'],
   ['Ubud','Indonesia','Tegallalang','Bertemu di Ubud dan makan malam bersama.','Jalan pagi di Tegallalang dan ikut kelas memasak Bali.','Coba lokakarya kerajinan di Mas dan jelajahi pusat Ubud.','Susuri Campuhan Ridge sebelum berpisah.'],
@@ -9,7 +9,7 @@ const trips = [
   ['Lombok','Indonesia','Lombok','Bertemu di Kuta Mandalika dan menuju Bukit Merese.','Ikut kelas selancar pemula di Selong Belanak.','Belajar menenun di Sukarara dan mampir ke Desa Sade.','Santai di Tanjung Aan sebelum perjalanan ke bandara.'],
   ['Seoul','Korea Selatan','Seoul','Bertemu di Hongdae dan makan bersama.','Kunjungi Gyeongbokgung dan jelajahi Insadong.','Berburu jajanan di Gwangjang Market dan menyusuri Cheonggyecheon.','Jelajahi kafe di Seongsu dan piknik di tepi Sungai Han.','Belanja di Myeongdong sebelum pulang.'],
   ['Istanbul','Turki','Selat Bosporus','Bertemu di Sultanahmet dan kenali kawasan kota tua.','Kunjungi Masjid Biru dan jelajahi Grand Bazaar.','Naik feri ke Kadıköy dan coba kuliner lokal.','Susuri Balat dan nikmati senja di Galata.','Jelajahi Spice Bazaar dan naik kapal di Bosporus.','Sarapan khas Turki sebelum perjalanan ke bandara.']
-].map(([city,country,spot,...days],id)=>({city,country,spot,days,id,image:'images/'+id+'.webp'}))
+].map(([city,country,spot,...days],id)=>({city,country,spot,days,id,image:'images/'+id+'.webp'+(id===1?'?v=fuji':'')}))
 
 const select = selector => document.querySelector(selector)
 const dialog = select('dialog')

@@ -1,5 +1,4 @@
 0 Unsplash https://images.unsplash.com/photo-1736523076168-fdda4640f1d8
-1 Unsplash https://images.unsplash.com/photo-1667737540390-b3d5ee3c42a2
 2 Unsplash https://images.unsplash.com/photo-1664543219977-ad362c2ec439
 3 Unsplash https://images.unsplash.com/photo-1675111066042-9baa4c343157
 4 Unsplash https://images.unsplash.com/photo-1514922604607-efc5beaa88a7
@@ -10,8 +9,6 @@
 9 Unsplash https://images.unsplash.com/photo-1760184390678-dd49c89c61e1
 0-0.webp https://images.unsplash.com/photo-1571366343168-631c5bcca7a4
 0-1.webp https://images.unsplash.com/photo-1660279582815-8d9a2b0d7e27
-1-0.webp https://images.unsplash.com/photo-1585316438842-d2d132b76d6b
-1-1.webp https://images.unsplash.com/photo-1696948132802-3d61d42d516a
 2-0.webp https://images.unsplash.com/photo-1578787394802-ef38e8a9d7d1
 2-1.webp https://images.unsplash.com/photo-1552465011-b4e21bf6e79a
 3-0.webp https://images.unsplash.com/photo-1707292098544-755fa220732b
@@ -26,3 +23,4 @@
 8-1.webp https://images.unsplash.com/photo-1647700189611-f2b33d5a8fe1
 9-0.webp https://images.unsplash.com/photo-1659864154939-c2e292e7ae3c
 9-1.webp https://images.unsplash.com/photo-1661715114322-b854c9ec5604
+1, 1-0, 1-1 · Japan Golden Route / fuji-kawaguchiko, tokyo-sensoji, tokyo-shibuya (koleksi white-label)
