@@ -18,7 +18,7 @@ const catalogTitle = document.title
 const logo = select('.brand').innerHTML
 const money = amount => 'Rp'+amount.toLocaleString('id-ID')
 const formatDate = date => date.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})
-const themes=[["blue · yung kai", "musik/blue-bajo.mp3"], ["Sparkle · RADWIMPS", "musik/sparkle-japan.mp3"], ["Ombak Railay", "musik/02.mp3"], ["Kabut Ha Long", "musik/03.mp3"], ["Pagi Ubud", "musik/04.mp3"], ["Fajar Bromo", "musik/05.mp3"], ["Batu dan Cahaya", "musik/06.mp3"], ["Angin Merese", "musik/07.mp3"], ["Neon Hongdae", "musik/08.mp3"], ["Feri Bosporus", "musik/09.mp3"]]
+const themes=[["blue · yung kai", "musik/blue-bajo.mp3"], ["Sparkle · RADWIMPS", "musik/sparkle-japan.mp3"], ["Ombak Railay", "musik/02.mp3"], ["Kabut Ha Long", "musik/03.mp3"], ["Until I Found You · Stephen Sanchez", "musik/until-i-found-you-bali.mp3"], ["Fajar Bromo", "musik/05.mp3"], ["Batu dan Cahaya", "musik/06.mp3"], ["Angin Merese", "musik/07.mp3"], ["Neon Hongdae", "musik/08.mp3"], ["Feri Bosporus", "musik/09.mp3"]]
 let timer,music,manualPause=false,detachMusic
 function stopEffects(){
  clearInterval(timer)
