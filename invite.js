@@ -98,15 +98,22 @@ function renderInvitation(t){
   const guest=(params.get('to')||'').trim().slice(0,60)
   document.title=t.city+' • Undangan Ransel'
   invite.innerHTML=`
+    <aside class="panorama" style="background-image:url('${t.image}')">
+      <div class="mast"><a class="brand" href="#home">${logo}</a><span>RANSEL　/　TRIP ${String(t.id+1).padStart(2,'0')}</span></div>
+      <div class="poster"><em>Jelajah ${t.country}</em><strong>${t.city}</strong>
+      <p>${routes[t.id].join('　·　')}</p><div class="when"><strong>${plan.length}H${plan.length-1}M</strong><span>${dates}</span></div></div>
+      <div class="stub"><span>RANSEL　✈　${t.country.toUpperCase()}</span><i></i></div>
+    </aside>
     <div class="scene">
       <header><a class="brand" href="#home">${logo}</a><button title="${themes[t.id][0]}" id="music" aria-pressed="false">♫ Putar musik</button><a href="#trips">Semua trip ↗</a></header>
       <section class="bloom">
         <div class="hello">
-          <div class="guestline">Hai <strong id="guest"></strong>, yuk ke</div>
+          <div class="guestline">Undangan untuk <strong id="guest"></strong></div>
           <h1 class="${t.city.length>8?'long':t.city.length>6?'mid':''}">${t.city}</h1>
           <div class="route">${pin} ${t.country} <span>•</span> ${routes[t.id].join(' · ')}</div>
         </div>
         <div class="vista">
+          <div class="passlabel">TRIP PASS　 /　 ${t.country.toUpperCase()}</div>
           <div class="arch"><img id="mainPhoto" src="${t.image}" alt="${t.city}"></div>
           ${photos.length>1?`<button id="swap" aria-label="Ganti foto destinasi"><img src="${photos.at(-1)}" alt=""><span>↻</span></button>`:''}
           <div class="buddy" aria-hidden="true">${logo.slice(0,logo.indexOf('</svg>')+6)}</div>
@@ -117,7 +124,7 @@ function renderInvitation(t){
           <div class="when"><strong>${t.days.length} hari, ${t.days.length-1} malam</strong><span>${dates}</span></div>
           <div class="decision"><button class="primary" id="open"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="var(--lilac)" d="M2 14 31 3 21 31 14 20Z"/><path d="M14 20 31 3M14 20l-1 8 5-4"/></svg>Eksplor Keseruan</button>
           <div class="price"><small>Harga contoh / orang</small><b>${money(t.price)}</b></div></div>
-          <button class="personalize">Buat undangan personal</button><div style="font-size:13px;margin:4px 0;color:#563f60">♫ Tema perjalanan · ${themes[t.id][0]}</div>
+          <button class="personalize">Buat undangan personal</button><div style="font-size:13px;margin:4px 0;color:#563f60">♫ ${themes[t.id][0]}</div>
         </div>
       </section>
       <svg class="wave" viewBox="0 0 1440 75" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q180 86 415 40 T920 33 T1440 7 V76H0Z"/></svg>
@@ -159,7 +166,8 @@ function renderInvitation(t){
       </section>
     </div>`
   select('#guest').textContent=guest||'teman Ransel'
-  let frame=0
+  let frame=matchMedia("(min-width:981px)").matches&&photos.length>1?1:0
+  if(frame){select("#mainPhoto").src=photos[frame];select("#swap img").src=photos[0]}
   if(select('#swap')) select('#swap').onclick=()=>{
     frame=(frame+photos.length-1)%photos.length
     select('#mainPhoto').src=photos[frame]
